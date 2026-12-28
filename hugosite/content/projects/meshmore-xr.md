@@ -53,4 +53,4 @@ Meshmore XR is **open source under the MIT (X11) License** — use it, modify it
 
 ## Status
 
-Active, v0.3.0, in development against a live **350-node mesh**, with a Japan launch by IoTone Japan in preparation. The spatial member of the [Offline SNS](/projects/offlinesns/) family — [Meshmore SNS](https://github.com/IoTone/meshmore-sns) carries the same mesh on phones, and the device guide covers the radios that run it. Follow the [product page](https://meshmore-xr-www.pages.dev/) for the release.
+Active, v0.4.2, in development against a live **350-node mesh**, with a Japan launch by IoTone Japan in preparation. The spatial member of the [Offline SNS](/projects/offlinesns/) family — [Meshmore SNS](/news/2026-12-27-meshmore-sns/) carries the same mesh on phones, and the device guide covers the radios that run it. Follow the [product page](https://meshmore-xr-www.pages.dev/) for the release.

@@ -4,7 +4,6 @@ date: 2026-06-19
 draft: false
 status: "active"
 language: "GDScript"
-license: "MIT"
 github_url: "https://github.com/IoTone/BowleraramaXR-Godot"
 weight: 19
 featured: false
@@ -29,4 +28,4 @@ Getting a Godot XR project to *actually build and deploy* to a Quest is the part
 
 ## Status
 
-Active starter. Requires Godot 4.7+. MIT-licensed; source on [github.com/IoTone](https://github.com/IoTone/BowleraramaXR-Godot).
+Active starter. Requires Godot 4.7+. Source on [github.com/IoTone](https://github.com/IoTone/BowleraramaXR-Godot).

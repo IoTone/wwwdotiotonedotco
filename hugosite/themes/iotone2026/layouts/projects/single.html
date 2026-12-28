@@ -14,6 +14,7 @@
       {{ with .Params.summary }}<p class="lede">{{ . | safeHTML }}</p>{{ end }}
       <div class="cta-row">
         {{ with .Params.github_url }}<a class="btn primary" href="{{ . }}" rel="noopener">Source on GitHub</a>{{ end }}
+        {{ with .Params.spicemine_url }}<a class="btn primary" href="{{ . }}" rel="noopener">Source on Spicemine</a>{{ end }}
         {{ with .Params.related_news }}<a class="btn ghost" href="{{ . | relURL }}">Read launch story</a>{{ end }}
         {{ with .Params.product_url }}<a class="btn ghost" href="{{ . }}" rel="noopener">Product page</a>{{ end }}
       </div>
@@ -33,6 +34,7 @@
       {{ with .Params.license }}<dt>License</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .Params.award }}<dt>Award</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .Params.github_url }}<dt>GitHub</dt><dd><a href="{{ . }}" rel="noopener">{{ . | replaceRE "^https?://(www\\.)?" "" }}</a></dd>{{ end }}
+      {{ with .Params.spicemine_url }}<dt>Spicemine</dt><dd><a href="{{ . }}" rel="noopener">{{ . | replaceRE "^https?://(www\\.)?" "" }}</a></dd>{{ end }}
       {{ with .Params.tags }}<dt>Tags</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
       {{ with .Params.related_projects }}
       <dt>Related</dt>

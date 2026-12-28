@@ -6,47 +6,58 @@ status: "active"
 language: "C++"
 license: "Apache-2.0"
 github_url: "https://github.com/IoTone/ESPIDFORTH"
-weight: 45
+weight: 14
 featured: false
-hero_visual: "alt-3"
-pill: "Forth on ESP32"
+hero_visual: "/images/news/espidforth.png"
+pill: "Live-programmable ESP32"
 related_news: "/news/2026-08-14-espidforth/"
 related_projects:
   - "project-magnet"
+  - "openwr"
   - "poplog"
-summary: "ESP32forth ported to ESP-IDF via PlatformIO — no Arduino layer — running on ESP32, S3, C3 and C6. Extracted from Project MAG*Net's Hive AI prototype so every consumer shares one versioned core."
+summary: "A small, live programming language inside ESP32 firmware. Flash once, then change what the board does at a prompt or over the air, with automatic rollback when a change is bad. Native ESP-IDF, no Arduino layer, 178 KB."
 tags: ["forth", "esp32", "esp-idf", "riscv", "iot", "embedded", "platformio"]
 ---
 
 ## What it is
 
-A Forth interpreter running natively on **ESP-IDF** — built with PlatformIO, with no Arduino layer underneath it. Boot a board and you get a versioned banner with build info and memory stats, then an `ok>` prompt:
+A Forth interpreter that runs natively on **ESP-IDF**, on the ESP32, S3, C3 and C6. You flash the board once, then change its behavior by typing at an `ok>` prompt or sending it a few lines of text. The board keeps running.
 
+```forth
+ok> : hot?  temp? 280 > ;
+ok> : tick  hot? fan! ;
+ok> : hot?  temp? 260 > ;     \ tick now uses the new limit
 ```
-ok> : square dup * ;
-ok> 7 square .
-49
-```
 
-## Where it came from
+## Why it exists
 
-ESPIDFORTH began as Phase 2 of the [Project MAG\*Net](/projects/project-magnet/) Hive AI prototype. In August 2026 we lifted it into a standalone repository with its full history preserved, so that MAG\*Net hive nodes and every other consumer share **one versioned core instead of drifting copies** — the usual fate of an interpreter living inside somebody's application tree.
+The hardest numbers in a firmware project (intervals, thresholds, screen layouts) are the ones you only discover by watching the device run where it lives. Reflashing for each guess is slow, and impossible if you can't reach the device.
 
-## Targets
+So we split the firmware in two. **Mechanism goes in C**: drivers, timing, radio. **Decisions go in Forth**, where they can change at any time. A C function becomes a Forth word with a few lines of wrapper.
 
-| Target | Status |
+## What makes it practical
+
+- **Small.** 178 KB of flash and about 67 KB of static RAM for the C3 release build.
+- **No garbage collector,** so no surprise pauses.
+- **All-or-nothing updates.** `forth_eval_rollback()` applies a block of code and removes every definition it made if any line fails.
+- **A component, not an application.** Drop one folder into an ESP-IDF project and run the prompt over USB, Bluetooth or a socket.
+
+## What it is used for
+
+| Use | Example |
 |---|---|
-| ESP32-S3 | Builds — primary target (M5Stack Dial, 8MB PSRAM) |
-| ESP32-C3 | Builds, tested on hardware — RISC-V, USB-serial-JTAG console |
-| ESP32-C6 | Builds — RISC-V |
-| ESP32 | Builds — classic Xtensa |
+| Learning what a sensor really does | A [trail camera](https://iotone.github.io/ESPIDFORTH/trailcam.html) whose motion trigger was redesigned while it ran |
+| Displays you must wear to judge | The goggl1 ski-goggle display in [OpenWR](/projects/openwr/) |
+| Sending new roles to small nodes | Signed Forth bundles in [Project MAG\*Net](/projects/project-magnet/)'s Hive AI |
+| One console for people and programs | LightScopeXR, where AR glasses drive a camera with the words a person would type |
+| Finished devices | [天気時計](/news/2026-12-27-tenki-dokei/), a weather clock, and the [SubverseReader](/news/2026-12-27-openwr-december/) e-paper pass |
 
-## What it implements
+## Limits
 
-The core ANS Forth word set: arithmetic, the full stack vocabulary, comparison and logic, memory (`!` `@` `c!` `c@` `here` `allot`), defining words (`:` `;`, `variable`, `constant`), and control flow including `if`/`else`/`then`, `do`/`loop`/`+loop`, and the `begin`/`until`/`while`/`repeat` family.
-
-Test suites are compiled in by default and stripped by a build flag — the C3 release build is **178 KB**, against 184 KB with tests included.
+Whole numbers only, few ready-made drivers, and a syntax that takes a few days to feel normal. The current engine implements about 90 core words. The full **ESP32forth 7.0.8.0** by Brad Nelson is kept in the repository and is meant to replace it once its Arduino dependencies are removed.
 
 ## Status
 
-Active. Today the engine is a stub implementing that core word set; the full **ESP32forth v7.0.8.0** engine is preserved in `third_party/` and replaces the stub once its Arduino dependencies are fully stripped. Source on [github.com/IoTone/ESPIDFORTH](https://github.com/IoTone/ESPIDFORTH).
+Active, at **v0.5.0**. All four chips build, and the C3 and S3 have been tested on hardware. Since September the engine's limits can be set from the build, so it can shrink to fit a board with no spare memory.
+
+Read [the full story](/news/2026-08-14-espidforth/), work through the [ten tutorials](https://iotone.github.io/ESPIDFORTH/tutorials.html), or get the source on [github.com/IoTone/ESPIDFORTH](https://github.com/IoTone/ESPIDFORTH).

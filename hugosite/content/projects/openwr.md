@@ -4,7 +4,6 @@ date: 2024-03-31
 draft: false
 status: "active"
 language: "C++"
-license: "MIT"
 github_url: "https://github.com/IoTone/OpenWR"
 weight: 55
 featured: false
@@ -25,11 +24,12 @@ Active development is on the [`dev` branch](https://github.com/IoTone/OpenWR/tre
 
 - **NFCTapInXR** — a Snap Spectacles lens that plays a scene in the air when you tap an NFC tag on a small ESP32 reader. [Watch the video](https://youtu.be/uXBH_5CcVdo).
 - **LightScopeXR** — a remote for a Sony α7R III on Spectacles, with the Scout second camera and the ReelHub shot hub.
-- **SubverseReader** — a wearable e-paper reader the size of a backstage pass, targeting $50 or less, in sixteen variants with parts lists and printable enclosures.
+- **SubverseReader** — a wearable e-paper reader the size of a backstage pass, targeting $50 or less. The SR-15 Dial Pass runs on hardware, and a phone app sends it zines over Bluetooth.
+- **Spyglass** — an M5StickC Plus with a small transparent display that shows each picture about 1.5 seconds after you take it.
 - **Hiroglass** — an open design for XR displays that attach to existing glasses, goggles and helmets. Research and concepts so far.
-- **Switchback** and **SwitchbackXR** — the OpenWR phone app and its Spectacles counterpart, for the goggl1 ski-goggle display.
+- **Switchback** and **SwitchbackXR** — the OpenWR phone app for the goggl1 ski-goggle display, and its glasses version for Spectacles and the XREAL Aura.
 
-Read more in [OpenWR comes back to life](/news/2026-11-23-openwr-nfc-tap-in/).
+Much of the firmware is written with [ESPIDFORTH](/projects/espidforth/). Read more in [OpenWR in December](/news/2026-12-27-openwr-december/) and [OpenWR comes back to life](/news/2026-11-23-openwr-nfc-tap-in/).
 
 ## Status
 

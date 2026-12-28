@@ -11,7 +11,7 @@ featured: true
 hero_visual: "alt-1"
 pill: "Private AI lab"
 related_news: "/news/2026-08-11-telemachus/"
-summary: "A team-oriented, self-hosted, privacy-first platform for hosting AI tools and applications. Chat, research, and document translation out of the box; an SDK contract underneath; nothing leaves the building."
+summary: "Private AI for your workgroup, running on hardware you own. Chat, document search, translation and now voice: ask a folder of documents a question out loud and hear the answer, with its sources. MIT licensed, with a plugin SDK underneath."
 tags: ["ai", "self-hosted", "privacy", "racket", "llama-cpp", "rbac", "mcp", "sdk", "i18n"]
 ---
 
@@ -26,6 +26,8 @@ tags: ["ai", "self-hosted", "privacy", "racket", "llama-cpp", "rbac", "mcp", "sd
 **Agentic tool use** — the agent plans, calls a tool, reads the result, and answers. One registry serves built-in tools, plugins, external MCP servers, and sandboxed out-of-process tools with declared scopes.
 
 **Translation** — live EN↔JA with a team glossary for terminology consistency and a metered history. The same engine translates whole locale catalogs, which is how the product's own Japanese UI stays current.
+
+**Voice** — choose a folder, ask a question by speaking, and hear an answer with its sources listed. Recognition, model and speech can all run locally, in English and Japanese. A team can also open one folder to the public.
 
 ## The platform underneath
 
@@ -46,4 +48,4 @@ Every screenshot in the README is produced by Playwright tours that drive a real
 
 ## Status
 
-Active and moving fast. The current version is **0.17.1** (November 2026), which follows a security audit and adds email to people outside the team, notes that link to their sources, and a knowledge graph that plugins can feed. See [TMach 0.17](/news/2026-11-23-tmach-0-17/). Source, design docs, and the full feature tour on [github.com/IoTone/Telemachus](https://github.com/IoTone/Telemachus).
+Active and moving fast. The current version is **0.18.0** (December 2026), which adds voice, questions over saved bookmarks, a draggable knowledge graph and post-quantum signatures on audit receipts. See [TMach 0.18](/news/2026-12-27-tmach-0-18/) and [TMach 0.17](/news/2026-11-23-tmach-0-17/). Source, design docs, and the full feature tour on [github.com/IoTone/Telemachus](https://github.com/IoTone/Telemachus).
